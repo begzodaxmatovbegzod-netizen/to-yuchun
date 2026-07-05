@@ -1,0 +1,464 @@
+﻿<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Taklifnoma</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #08231d;
+  color: #d8ded9;
+  font-family: "Montserrat", sans-serif;
+  overflow-x: hidden;
+}
+
+section {
+  min-height: 100vh;
+  padding: 80px 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+}
+
+.script {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  color: #9fd2c8;
+}
+
+.gold {
+  color: #e4bd66;
+}
+
+.small-title {
+  letter-spacing: 8px;
+  font-size: 14px;
+  color: #8a9993;
+  margin-bottom: 35px;
+  text-transform: uppercase;
+}
+
+.main-title {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-size: 64px;
+  color: #9fd2c8;
+  margin: 25px 0;
+}
+
+.ornament {
+  color: #d9b35f;
+  margin: 25px 0;
+  font-size: 24px;
+}
+
+.corner {
+  position: absolute;
+  width: 230px;
+  height: 230px;
+  opacity: 0.35;
+  border: 3px solid #d5ad58;
+  border-radius: 50%;
+}
+
+.corner::before,
+.corner::after {
+  content: "";
+  position: absolute;
+  inset: -30px;
+  border: 2px solid #d5ad58;
+  transform: rotate(45deg);
+}
+
+.top-corner {
+  top: -80px;
+  right: -80px;
+}
+
+.bottom-corner {
+  bottom: -80px;
+  left: -80px;
+}
+
+.guest-box {
+  background: #d8dfdc;
+  color: #111;
+  padding: 25px 35px;
+  border-radius: 25px;
+  font-size: 30px;
+  margin-bottom: 130px;
+  max-width: 430px;
+  width: 90%;
+}
+
+.names {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-size: 58px;
+  line-height: 1.8;
+}
+
+.calendar {
+  width: 100%;
+  max-width: 520px;
+  border: 1px solid #31564c;
+  border-radius: 22px;
+  overflow: hidden;
+  margin-top: 30px;
+}
+
+.calendar h2 {
+  padding: 30px;
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  color: #9fd2c8;
+  font-size: 34px;
+  border-bottom: 1px solid #31564c;
+}
+
+.week,
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 18px;
+  padding: 22px;
+  font-size: 18px;
+}
+
+.week {
+  color: #82918b;
+  font-weight: 600;
+}
+
+.days div {
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #efe7d0;
+  font-size: 22px;
+}
+
+.active-day {
+  background: #e4bd66;
+  color: white !important;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px !important;
+  margin: auto;
+  font-weight: bold;
+}
+
+.time {
+  margin-top: 30px;
+  font-size: 24px;
+  color: #efe7d0;
+}
+
+.countdown {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+  width: 100%;
+  max-width: 520px;
+  margin-top: 50px;
+}
+
+.count-box {
+  border: 1px solid #31564c;
+  border-radius: 20px;
+  padding: 35px 10px;
+}
+
+.count-box span {
+  display: block;
+  font-size: 50px;
+  font-family: "Playfair Display", serif;
+  color: #e4bd66;
+  margin-bottom: 15px;
+}
+
+.count-box p {
+  letter-spacing: 6px;
+  color: #82918b;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.hall-img {
+  width: 100%;
+  max-width: 560px;
+  border-radius: 20px;
+  border: 1px solid #d9b35f;
+  padding: 10px;
+  margin: 25px 0;
+}
+
+.hall-img img {
+  width: 100%;
+  border-radius: 14px;
+  display: block;
+}
+
+.hall-name {
+  color: #efe7d0;
+  font-size: 24px;
+  letter-spacing: 2px;
+  font-weight: 700;
+  margin-top: 20px;
+}
+
+.address {
+  font-size: 28px;
+  margin: 15px 0 35px;
+}
+
+.map-btn {
+  border: 2px solid #d9b35f;
+  color: #d9b35f;
+  padding: 18px 35px;
+  border-radius: 40px;
+  text-decoration: none;
+  letter-spacing: 5px;
+  font-weight: 700;
+  display: inline-block;
+}
+
+.wish-title {
+  font-size: 48px;
+  margin: 30px 0;
+}
+
+.wish-text {
+  max-width: 520px;
+  font-size: 22px;
+  line-height: 1.9;
+  color: #c7d0cb;
+}
+
+.music-btn {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  border: none;
+  background: #f2d8d8;
+  color: #d47b7b;
+  font-size: 28px;
+  z-index: 100;
+  cursor: pointer;
+}
+
+.scroll-text {
+  position: absolute;
+  bottom: 70px;
+  letter-spacing: 8px;
+  color: #7f908a;
+  font-size: 13px;
+}
+
+.mouse {
+  position: absolute;
+  bottom: 25px;
+  width: 34px;
+  height: 55px;
+  border: 2px solid #7f908a;
+  border-radius: 20px;
+}
+
+.mouse::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  width: 5px;
+  height: 10px;
+  background: #7f908a;
+  border-radius: 5px;
+  transform: translateX(-50%);
+  animation: scroll 1.4s infinite;
+}
+
+@keyframes scroll {
+  0% { opacity: 1; top: 10px; }
+  100% { opacity: 0; top: 28px; }
+}
+
+@media (max-width: 480px) {
+  .main-title { font-size: 52px; }
+  .names { font-size: 48px; }
+  .guest-box { font-size: 24px; }
+  .count-box span { font-size: 44px; }
+  .address { font-size: 24px; }
+}
+</style>
+</head>
+
+<body>
+
+<button class="music-btn" onclick="toggleMusic()">🔊</button>
+
+<audio id="music" loop>
+  <source src="music.mp3.mp3" type="audio/mpeg">
+</audio>
+
+<!-- 1 -->
+<section>
+  <div class="corner top-corner"></div>
+  <div class="corner bottom-corner"></div>
+
+  <p class="script" style="font-size:24px;">Bismillahir Rohmanir Rohim</p>
+  <p class="small-title" style="margin-top:45px;">Assalomu alaykum</p>
+  <h1 class="main-title">Taklifnoma</h1>
+  <div class="ornament">— ♡ —</div>
+  <p style="font-size:22px;">To'yimizga tashrif buyurishingizni so'raymiz</p>
+
+  <p class="scroll-text">PASTGA SURING</p>
+  <div class="mouse"></div>
+</section>
+
+<!-- 2 -->
+<section>
+  <div class="guest-box">
+    Aziz Mehmonimiz<br>
+    Nodira
+  </div>
+
+  <p class="small-title">Nikoh to'yi tantanasi</p>
+
+  <div class="names">
+    <div>Javoxirbek</div>
+    <div class="gold">Gulnoza</div>
+  </div>
+
+  <p class="script" style="font-size:22px; margin-top:30px;">
+    Alloh ikki qalbni birlashtirdi
+  </p>
+</section>
+
+<!-- 3 -->
+<section>
+  <p class="small-title">To'y sanasi</p>
+  <p class="script" style="font-size:24px;">1-avgust, Shanba</p>
+
+  <div class="calendar">
+    <h2>Avgust 2026</h2>
+
+    <div class="week">
+      <div>Du</div><div>Se</div><div>Ch</div><div>Pa</div><div>Ju</div><div>Sh</div><div>Ya</div>
+    </div>
+
+    <div class="days">
+      <div></div><div></div><div></div><div></div><div></div>
+      <div class="active-day">1</div><div>2</div>
+      <div>3</div><div>4</div><div>5</div><div>6</div><div>7</div><div>8</div><div>9</div>
+      <div>10</div><div>11</div><div>12</div><div>13</div><div>14</div><div>15</div><div>16</div>
+      <div>17</div><div>18</div><div>19</div><div>20</div><div>21</div><div>22</div><div>23</div>
+      <div>24</div><div>25</div><div>26</div><div>27</div><div>28</div><div>29</div><div>30</div>
+      <div>31</div>
+    </div>
+  </div>
+
+  <div class="time">🕘 <b>18:00</b> — Boshlanish vaqti</div>
+</section>
+
+<!-- 4 -->
+<section>
+  <h2 class="script wish-title">To'yga qadar</h2>
+  <p style="font-size:22px;">Sizni ko'rishni sabrsizlik bilan kutamiz</p>
+
+  <div class="countdown">
+    <div class="count-box"><span id="days">0</span><p>KUN</p></div>
+    <div class="count-box"><span id="hours">0</span><p>SOAT</p></div>
+    <div class="count-box"><span id="minutes">0</span><p>DAQIQA</p></div>
+    <div class="count-box"><span id="seconds">0</span><p>SONIYA</p></div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section>
+  <p class="small-title">Tantanali marosim</p>
+
+  <div class="hall-img">
+    <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=900&q=80">
+  </div>
+
+  <div class="hall-name">ZARAFSHON TO'YXONASI</div>
+  <div class="script address">“Ishtixon Tumani Qiyot MFY”</div>
+
+  <a class="map-btn" target="_blank" href="https://maps.app.goo.gl/Y6n21LZiJ9ek5ou9A">
+    📍 XARITADA KO‘RISH
+  </a>
+</section>
+
+<!-- 6 -->
+<section>
+  <p class="small-title">Samimiy tilak</p>
+  <p style="font-size:24px;">Hurmat bilan:</p>
+
+  <h2 class="script wish-title">Xudoyarovlar oilasi</h2>
+
+  <div class="ornament">— ♡ —</div>
+
+  <p class="wish-text">
+    Allohning marhamati bilan uyushtirilgan ushbu nikoh to‘yiga tashrif buyurishingizni iltimos qilamiz.
+    Duolaringiz bizga kuch beradi.
+  </p>
+
+  <p class="script" style="font-size:22px; margin-top:35px;">
+    Kelishingiz bizga ulkan quvonch bag‘ishlaydi
+  </p>
+</section>
+
+<script>
+const weddingDate = new Date("2026-08-01T18:00:00").getTime();
+
+function updateCountdown() {
+  const now = new Date().getTime();
+  const distance = weddingDate - now;
+
+  if (distance <= 0) return;
+
+  days.innerText = Math.floor(distance / (1000*60*60*24));
+  hours.innerText = Math.floor((distance/(1000*60*60))%24);
+  minutes.innerText = Math.floor((distance/(1000*60))%60);
+  seconds.innerText = Math.floor((distance/1000)%60);
+}
+
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+const music = document.getElementById("music");
+let playing = false;
+
+function toggleMusic() {
+  if (!playing) {
+    music.play();
+    playing = true;
+  } else {
+    music.pause();
+    playing = false;
+  }
+}
+</script>
+
+</body>
+</html>
